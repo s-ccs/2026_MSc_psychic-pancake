@@ -1,6 +1,7 @@
-# All settings for RQ1, bundled into one named tuple called `config`.
-# Every function gets `config` as an argument and reads from it, e.g. `config.sfreq`.
-# The `let` block keeps the variables local, so no function can use a setting without being given `config`.
+# All settings for RQ1, in one named tuple called `config`.
+# Every function gets `config` as an argument. Write `config.sfreq` to read the sampling frequency, for example.
+# The settings are bundled into a `let` block so that they are local to this file and cannot be used without being passed to a function.
+
 config = let
 
     # Seed of the whole simulation; dataset `rep` uses StableRNG(master_seed + rep), the same for all ratios and designs
@@ -52,7 +53,7 @@ config = let
     n_timepoints = length(basis)
 
     # Time of each time point in seconds
-    times = range(0, step = 1 / sfreq, length = n_timepoints)
+    times = range(0, step=1 / sfreq, length=n_timepoints)
 
     # Index of the N400 peak
     peak_timepoint = argmax(abs.(basis))
@@ -75,27 +76,26 @@ config = let
     # LMMs: name, designs they are fitted in, full and null formula; random effects in alphabetical order (item before subject)
     models = [
         # M1: subject intercept only; no subject slope, no item effects
-        (name = "M1", designs = ["A", "B"],
-            full = @formula(0 ~ 1 + condition + (1 | subject)),
-            null = @formula(0 ~ 1 + (1 | subject))),
+        (name="M1", designs=["A", "B"],
+            full=@formula(0 ~ 1 + condition + (1 | subject)),
+            null=@formula(0 ~ 1 + (1 | subject))),
         # M2: subject intercept and slope; no item effects
-        (name = "M2", designs = ["A", "B"],
-            full = @formula(0 ~ 1 + condition + (1 + condition | subject)),
-            null = @formula(0 ~ 1 + (1 + condition | subject))),
+        (name="M2", designs=["A", "B"],
+            full=@formula(0 ~ 1 + condition + (1 + condition | subject)),
+            null=@formula(0 ~ 1 + (1 + condition | subject))),
         # M3: item intercept and subject intercept; no slopes
-        (name = "M3", designs = ["A", "B"],
-            full = @formula(0 ~ 1 + condition + (1 | item) + (1 | subject)),
-            null = @formula(0 ~ 1 + (1 | item) + (1 | subject))),
+        (name="M3", designs=["A", "B"],
+            full=@formula(0 ~ 1 + condition + (1 | item) + (1 | subject)),
+            null=@formula(0 ~ 1 + (1 | item) + (1 | subject))),
         # M4: item intercept, subject intercept and slope; no item slope (true model in Design A)
-        (name = "M4", designs = ["A", "B"],
-            full = @formula(0 ~ 1 + condition + (1 | item) + (1 + condition | subject)),
-            null = @formula(0 ~ 1 + (1 | item) + (1 + condition | subject))),
+        (name="M4", designs=["A", "B"],
+            full=@formula(0 ~ 1 + condition + (1 | item) + (1 + condition | subject)),
+            null=@formula(0 ~ 1 + (1 | item) + (1 + condition | subject))),
         # M5: item intercept and slope, subject intercept and slope; maximal model (true model in Design B)
-        (name = "M5", designs = ["B"],
-            full = @formula(0 ~ 1 + condition + (1 + condition | item) + (1 + condition | subject)),
-            null = @formula(0 ~ 1 + (1 + condition | item) + (1 + condition | subject))),
+        (name="M5", designs=["B"],
+            full=@formula(0 ~ 1 + condition + (1 + condition | item) + (1 + condition | subject)),
+            null=@formula(0 ~ 1 + (1 + condition | item) + (1 + condition | subject))),
     ]
-
     # Model that matches the simulated random-effects structure in each design
     true_model = Dict("A" => "M4", "B" => "M5")
 
@@ -106,13 +106,13 @@ config = let
     alpha = 0.05
 
     # Number of datasets per condition in the main run
-    n_rep = (dev = 1000, final = 4000)
+    n_rep = (dev=1000, final=4000)
 
     # Number of datasets per condition in the TFCE run
-    n_rep_tfce = (dev = 100, final = 500)
+    n_rep_tfce = (dev=100, final=500)
 
     # Number of permutations per dataset in the TFCE run
-    n_permutations = (dev = 100, final = 500)
+    n_permutations = (dev=100, final=500)
 
     # TFCE extent exponent E (open)
     tfce_E = 1
@@ -126,7 +126,7 @@ config = let
     # Folder for all RQ1 plots (checks, dev, final)
     plots_dir = joinpath(@__DIR__, "..", "plots", "rq1")
 
-    # Everything above (without n400_raw), bundled into one named tuple
+    # Everything above (except n400_raw), bundled into one named tuple
     (; master_seed, n_subjects, n_items, levels_A, levels_B,
         sd_residual, ratio_subj_int, ratio_subj_slope, ratio_grid, tfce_ratios_item_int_B, beta,
         sfreq, n_zeros_after, basis, n_timepoints, times, peak_timepoint, onset_gap, onset_width,
