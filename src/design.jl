@@ -1,10 +1,21 @@
-# Step 3 of the pipeline: make the design.
-# Planned functions:
+# Step 3: make the design.
+# functions:
 #   coding(levels)                    ±0.5 coding via HypothesisCoding([-1 1])
 #   make_design(design, config)       MultiSubjectDesign for "A" (items_between) or "B" (both_within), shuffled trial order
 #   Base.size(::MultiSubjectDesign)   fix for UnfoldSim 0.5.1: Design B has 2 × n_items trials per subject
 
 coding(levels) = Dict(:condition => HypothesisCoding([-1 1]; levels = levels, labels = ["difference"]))
+
+function levels_for(design, config)
+    if design == "A"
+        return config.levels_A
+    elseif design == "B"
+        return config.levels_B
+    else
+        error("Unknown design: $design")
+    end
+end
+
 
 function make_design(design, config)
     if design == "A"
@@ -16,7 +27,6 @@ function make_design(design, config)
         error("Unknown design: $design")
     end
 end
-
 
 # from Claude: 
 # Fix for a bug in UnfoldSim 0.5.1 (src/design.jl in UnfoldSim):
