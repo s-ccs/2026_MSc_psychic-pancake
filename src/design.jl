@@ -18,7 +18,24 @@ function make_design(design, config)
 end
 
 
-# #TODO schau nochmal an:
-# bug fix: number of trials per subject = rows of the trial table / number of subjects
+# from Claude: 
+# Fix for a bug in UnfoldSim 0.5.1 (src/design.jl in UnfoldSim):
+#   UnfoldSim defines size(::MultiSubjectDesign) = (n_items, n_subjects),
+#   i.e. it assumes that every subject sees every item exactly once.
+#   simulate() uses size() to know how many trials there are
+#   (one onset per trial, shape of the output array).
+#   - Design A (items_between): each subject sees each item once
+#     -> n_items = 36 trials per subject -> UnfoldSim is correct.
+#   - Design B (both_within): each subject sees each item in both conditions
+#     -> 2 x n_items = 72 trials per subject, but UnfoldSim still reports 36
+#     -> simulate() stops with a DimensionMismatch.
+# The fix counts the trials instead of assuming them:
+#   rows of the trial table ÷ n_subjects = trials per subject.
+#   Expected: size(Design A) = (36, 20), size(Design B) = (72, 20).
+# StableRNG(1) is only needed because generate_events shuffles the trial order.
+#   The order does not matter for counting, and this RNG is separate from the
+#   one that simulates the data, so the simulated data are not affected.
+# This replaces UnfoldSim's own method for all MultiSubjectDesigns.
+#   It can stay even after UnfoldSim fixes the bug, because it still counts correctly.
 Base.size(d::MultiSubjectDesign) =
 	(nrow(UnfoldSim.generate_events(StableRNG(1), d)) ÷ d.n_subjects, d.n_subjects)
