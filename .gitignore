@@ -24,3 +24,7 @@ docs/site/
 *.asv
 *.m~
 
+
+# RQ1 raw simulation results (several GB, reproducible from the seeds)
+results/rq1/*/raw/
+results/rq1/*/raw_tfce/
