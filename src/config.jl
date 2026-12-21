@@ -106,7 +106,7 @@ config = let
     alpha = 0.05
 
     # Number of datasets per condition in the main run
-    n_rep = (dev=1000, final=4000)
+    n_rep = (dev=3, final=4000)
 
     # Number of datasets per condition in the TFCE run
     n_rep_tfce = (dev=100, final=500)
