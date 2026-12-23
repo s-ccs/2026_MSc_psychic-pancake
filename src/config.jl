@@ -1,11 +1,9 @@
-# All settings for RQ1, in one named tuple called `config`.
-# Every function gets `config` as an argument. Write `config.sfreq` to read the sampling frequency, for example.
-# The settings are bundled into a `let` block so that they are local to this file and cannot be used without being passed to a function.
+# All RQ1 settings as one named tuple `config` (built in a `let` block, passed to every function).
 
 config = let
 
     # Seed of the whole simulation; dataset `rep` uses StableRNG(master_seed + rep), the same for all ratios and designs
-    master_seed = 202612018
+    master_seed = 20261223
 
     # Number of subjects per dataset (as in the pilot and Bürki et al., 2018)
     n_subjects = 20
@@ -106,7 +104,7 @@ config = let
     alpha = 0.05
 
     # Number of datasets per condition in the main run
-    n_rep = (dev=200, final=4000) #TODO: dev=1000 eigentlich, aber fix für morgen jetzt mit 200
+    n_rep = (dev=1000, final=4000) #TODO: dev=1000 eigentlich, aber fix für morgen jetzt mit 200
 
     # Number of datasets per condition in the TFCE run
     n_rep_tfce = (dev=100, final=500)
@@ -126,6 +124,17 @@ config = let
     # Folder for all RQ1 plots (checks, dev, final)
     plots_dir = joinpath(@__DIR__, "..", "plots", "rq1")
 
+        # ---------- plot settings (scripts/rq1_plots.jl); do not affect the results ----------
+    plot_settings = (;
+        # Design B: item intercept ratio shown in all B panels (2. arg, when calling the script can optionally overwrite it)
+        b_item_int = 0.5,
+        # ratios for plot T1E x time
+        over_time_ratios_A = [0.0, 0.25, 1.0], # item intercept ratios, Design A
+        over_time_slopes_B = [0.0, 0.25, 1.0], #item slope ratios, Design B
+        # show the CI
+        show_ci = true,
+    )
+
     # Everything above (except n400_raw), bundled into one named tuple
     (; master_seed, n_subjects, n_items, levels_A, levels_B,
         sd_residual, ratio_subj_int, ratio_subj_slope, ratio_grid, tfce_ratios_item_int_B, beta,
@@ -133,5 +142,5 @@ config = let
         channel_mode, hartmut_source, hartmut_channels,
         models, true_model, tfce_analyses, alpha,
         n_rep, n_rep_tfce, n_permutations, tfce_E, tfce_H,
-        results_dir, plots_dir)
+        results_dir, plots_dir, plot_settings)
 end
