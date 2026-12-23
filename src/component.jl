@@ -1,10 +1,6 @@
-# Step 5 of the pipeline: make the component.
-# functions:
-#   make_component(design, ratio_item_int, ratio_item_slope, config)
-#       MixedModelComponent with beta = [0, 0], ±0.5 coding, σs = ratios × sd_residual (A: item intercept only)
-#       Später PRoblem #TODO Goal 1b: wrapped in a MultichannelComponent with the HArtMuT projection normalised to max |weight| = 1
-#       Das HArtMuT-Kopfmodell zu laden kostet Zeit, und das soll nicht bei jedem der tausenden Datensätze passieren. 
-#       Bei 1b wird make_component deshalb wahrscheinlich ein zusätzliches Argument bekommen, nämlich die fertige Projektion, die du einmal am Anfang berechnest. Die Signatur ändert sich dann ohnehin.
+# Step 5: random-effects component per condition (σs = ratios × sd_residual; Design A has no item slope).
+# Functions: make_component
+# TODO Goal 1b (HArtMuT): see the TODO in the "hartmut" branch.
 
 function make_component(
     design,

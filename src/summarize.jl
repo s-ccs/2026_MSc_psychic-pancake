@@ -1,13 +1,6 @@
-# Raw results to measures (summary tables).
-# Functions:
-#   load_raw(run, config)               all raw .arrow files of one run in one table, plus p_main
-#                                       (main p-value per row: LRT for the LMMs, paired t-test for F1)
-#   _mean_or_nan(x)                     helper: mean without missing values; NaN if there are only missing values
-#   summarize_per_time(raw, config)     one row per condition × analysis × channel × time point:
-#                                       n_rep, n_sig, type1_rate with 95 % Wilson CI, type1_rate_wald,
-#                                       singular_rate, mean_sd_*, effective ratios (item and subject)
-#   summarize_familywise(raw, config)   one row per condition × analysis: fw_uncorrected, fw_bonferroni
-#                                       (TODO: fw_tfce from raw_tfce/, Wilson CI)
+# Raw results -> summary tables (per time point and familywise).
+# Functions: load_raw, _mean_or_nan, summarize_per_time, summarize_familywise
+# TODO: fw_tfce from raw_tfce/, Wilson CI for familywise
 
 # Read all raw .arrow files of one run (e.g. "dev") into one BIIIG table.
 function load_raw(run, config)

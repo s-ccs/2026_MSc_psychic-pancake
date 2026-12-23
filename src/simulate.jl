@@ -1,8 +1,5 @@
-# Step 6 of the pipeline: simulate one dataset.
-# functions:
-#   simulate_dataset(rng, design_object, component, config)
-#       UnfoldSim.simulate with UniformOnset (no overlap), PinkNoise(noiselevel = sd_residual), return_epoched = true
-#       returns data (channels × time points × trials) and events
+# Step 6: simulate one dataset (no overlap, pink noise, epoched; data = channels × time points × trials).
+# Functions: simulate_dataset
 
 function simulate_dataset(rng, design_object, component, config)
 	# gap between two onsets = offset + random 0…width samples; offset > epoch length → no overlap

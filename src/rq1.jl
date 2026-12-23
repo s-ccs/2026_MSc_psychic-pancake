@@ -1,6 +1,5 @@
-# Loads all packages, settings and functions for RQ1.
+# Entry point: loads all packages, config and src functions for RQ1 (plot packages only in plot/check scripts).
 # Every script starts with: include(joinpath(@__DIR__, "..", "src", "rq1.jl"))
-# Plot packages (CairoMakie, UnfoldMakie) are loaded only in the plot and check scripts, to keep server runs light.
 
 using UnfoldSim
 using Unfold, UnfoldMixedModels

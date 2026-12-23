@@ -1,3 +1,5 @@
+# Test entry point (template, no tests yet).
+
 include("setup.jl")
 @testset "Thesis Testset" begin
     #include("test_src-functionName1.jl")

@@ -1,4 +1,4 @@
-# Raw results to measures.
+# Raw results -> summary tables (functions in src/summarize.jl).
 # Usage: julia --project scripts/rq1_summarize.jl <dev|final>
 # Output: results/rq1/<run>/summary/summary_per_time.csv, summary_familywise.csv
 

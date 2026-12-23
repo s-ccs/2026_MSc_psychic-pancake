@@ -1,8 +1,5 @@
-# Steps 2, 11 and 12 of the pipeline: condition table, loop over datasets, raw files.
-# Functions:
-#   build_conditions(config)                      one row per condition (A: 9, B: 9 × 9 = 81 → 90; 27 with tfce = true)
-#   run_condition(condition, run, config; n_rep)  loop over datasets, one row per analysis × channel × time point
-#   write_raw(rows, condition, run, config)       write results/rq1/<run>/raw/<file_name> as Arrow
+# Steps 2, 11 and 12: condition table (A: 9, B: 81), loop over datasets, raw files.
+# Functions: build_conditions, run_condition, write_raw
 
 # Build the table of simulation conditions
 # Design A: vary item intercept; all conds also run with TFCE.

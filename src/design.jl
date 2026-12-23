@@ -1,8 +1,5 @@
-# Step 3: make the design.
-# functions:
-#   coding(levels)                    ±0.5 coding via HypothesisCoding([-1 1])
-#   make_design(design, config)       MultiSubjectDesign for "A" (items_between) or "B" (both_within), shuffled trial order
-#   Base.size(::MultiSubjectDesign)   fix for UnfoldSim 0.5.1: Design B has 2 × n_items trials per subject
+# Step 3: design (A: condition between items, B: condition within items).
+# Functions: coding (±0.5), levels_for, make_design, Base.size (fix for UnfoldSim 0.5.1)
 
 coding(levels) = Dict(:condition => HypothesisCoding([-1 1]; levels = levels, labels = ["difference"]))
 

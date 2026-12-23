@@ -1,7 +1,5 @@
-# Steps 7 and 9 of the pipeline: fit all LMMs and run F1.
-# functions:
-#   fit_all_models(data, events, design, config)   full and null UnfoldModel per model, one LMM per channel × time point
-#   t_test(data, events, design, config)            F1: mean per subject × condition, paired t-test per channel × time point
+# Steps 7 and 9: fit all LMMs (full and null) and run F1 (paired t-test), per channel × time point.
+# Functions: fit_all_models, t_test
 
 function fit_all_models(data, events, design, config)
     fitted_models = []
